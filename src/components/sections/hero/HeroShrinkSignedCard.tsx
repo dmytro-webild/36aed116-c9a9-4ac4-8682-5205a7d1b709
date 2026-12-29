@@ -1,15 +1,20 @@
-import { useEffect, useRef } from "react";
-import { easeOut, motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import JetexTitle from "@/components/kit/JetexTitle";
-import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
-import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+import { ArrowDown, Download } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type HeroButton = { text: string; href: string };
+
+type HeroVCard = {
+  fullName: string;
+  firstName: string;
+  lastName: string;
+  title?: string;
+  email?: string;
+};
 
 type HeroShrinkSignedCardProps = {
   eyebrow?: string;
@@ -17,10 +22,9 @@ type HeroShrinkSignedCardProps = {
   serifTitle?: string;
   primaryButton?: HeroButton;
   secondaryButton?: HeroButton;
+  vCard?: HeroVCard;
   imageSrc?: string;
   imageAlt?: string;
-  marquee?: string[];
-  signaturePaths?: string[];
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
@@ -28,168 +32,179 @@ type HeroShrinkSignedCardProps = {
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const DEFAULT_SIGNATURE = [
-  "M24 98 C44 72 72 24 96 12 C84 42 74 76 70 102",
-  "M50 66 C72 60 98 58 124 62",
-  "M114 22 C124 52 130 80 134 100 C152 62 172 32 194 14",
-  "M198 72 C206 60 216 58 216 68 C216 80 206 86 200 78 C210 66 228 60 238 64 C246 68 240 84 250 82 C260 80 264 64 274 64 C284 64 280 82 292 80 C302 78 306 66 314 66",
-  "M58 108 C150 96 262 90 390 94",
-];
+const downloadVCard = (card: HeroVCard) => {
+  const lines = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    `N:${card.lastName};${card.firstName};;;`,
+    `FN:${card.fullName}`,
+    card.title ? `TITLE:${card.title}` : "",
+    card.email ? `EMAIL;TYPE=INTERNET:${card.email}` : "",
+    "END:VCARD",
+  ].filter(Boolean);
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-
-const MarqueeRow = ({ text, serif, reverse, still }: { text: string; serif: boolean; reverse: boolean; still: boolean }) => (
-  <motion.div
-    animate={still ? undefined : { x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
-    transition={{ duration: 46, ease: "linear", repeat: Infinity }}
-    className="flex w-max will-change-transform"
-  >
-    {Array.from({ length: 4 }, (_, i) => (
-      <p
-        key={i}
-        className={cn(
-          "shrink-0 whitespace-nowrap pr-[0.35em] uppercase leading-[0.92] tracking-[-0.01em]",
-          serif ? "font-serif font-normal text-muted-foreground" : "font-sans font-[800] text-foreground [font-stretch:78%]",
-        )}
-      >
-        {text} ·
-      </p>
-    ))}
-  </motion.div>
-);
+  const crlf = String.fromCharCode(13, 10);
+  const blob = new Blob([lines.join(crlf)], { type: "text/vcard;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `${card.fullName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.vcf`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
 
 const HeroShrinkSignedCard = ({
-  eyebrow = "Private aviation, Geneva",
-  title = "Aurel Vance",
-  serifTitle = "Founder and pilot",
-  primaryButton = { text: "Business enquiries", href: "#contact" },
-  secondaryButton,
-  imageSrc = "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "Portrait of the founder",
-  marquee = ["For others, service is a challenge", "For us, it is a promise we keep"],
-  signaturePaths = DEFAULT_SIGNATURE,
+  eyebrow = "Entrepreneur | AI & Automation",
+  title = "Charles Ewing",
+  primaryButton = { text: "Save My Contact", href: "#save-contact" },
+  secondaryButton = { text: "Message Me", href: "#contact-form-portrait" },
+  vCard,
+  imageSrc,
+  imageAlt = "Charles Ewing portrait",
   introDelay = 0,
   ariaLabel = "Introduction",
   className,
 }: HeroShrinkSignedCardProps) => {
   const reduce = useReducedMotion() ?? false;
-  const track = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-  const still = useMotionValue(0);
-  const progress = reduce ? still : scrollYProgress;
-  const desktop = useMotionValue(1);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 880px)");
-    const sync = () => desktop.set(mq.matches ? 1 : 0);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, [desktop]);
-
-  const shrink = useTransform(progress, (v) => easeOut(clamp01(v / 0.85)));
-  const scale = useTransform([shrink, desktop], ([s, d]: number[]) => 1 - s * (d ? 0.66 : 0.28));
-  const crop = useTransform([shrink, desktop], ([s, d]: number[]) => s * (d ? 0 : 26));
-  const clip = useMotionTemplate`inset(${crop}% 0% ${crop}% 0%)`;
-  const shade = useTransform(progress, (v) => 1 - clamp01(v / 0.4));
-  const contentOpacity = useTransform(progress, (v) => 1 - clamp01(v / 0.18));
-  const contentY = useTransform(progress, (v) => `${clamp01(v / 0.18) * -3}rem`);
-  const contentEvents = useTransform(contentOpacity, (v) => (v < 0.05 ? "none" : "auto"));
-  const draw = useTransform(progress, (v) => clamp01((v - 0.45) / 0.5));
-  const rowsOpacity = useTransform(progress, (v) => clamp01((v - 0.08) / 0.3));
-  const drift = useTransform(progress, [0, 1], ["0%", "-12%"]);
-  const driftBack = useTransform(progress, [0, 1], ["-12%", "0%"]);
-
-  const rows = marquee.filter(Boolean).slice(0, 2);
+  const handleMessageClick = (href: string) => {
+    if (!href.startsWith("#")) return;
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  };
 
   return (
-    <section ref={track} aria-label={ariaLabel} className={cn("relative text-foreground", reduce ? "h-svh" : "h-[170svh]", className)}>
-      <div className="sticky top-0 h-svh overflow-hidden">
-        {rows.length > 0 && (
+    <section
+      aria-label={ariaLabel}
+      className={cn(
+        "relative flex min-h-svh flex-col items-center justify-center overflow-x-clip px-[var(--gutter)] pb-[clamp(3.5rem,7svh,5.5rem)] pt-[clamp(5.25rem,10svh,7.5rem)] text-foreground",
+        className,
+      )}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute left-1/2 top-[34%] h-[min(36rem,92vw)] w-[min(36rem,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+          style={{
+            background:
+              "radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 0%, color-mix(in srgb, var(--accent) 9%, transparent) 42%, transparent 72%)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-[40%]"
+          style={{
+            background:
+              "radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, #f5e6c4 6%, transparent), transparent 72%)",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[34rem] flex-col items-center text-center">
+        {imageSrc && (
           <motion.div
-            aria-hidden="true"
-            style={{ opacity: reduce ? 0 : rowsOpacity }}
-            className="absolute inset-x-0 top-1/2 z-0 flex -translate-y-1/2 flex-col gap-[0.12em] text-[length:min(calc(var(--text-display)*1.05),15svh)] lg:text-[length:min(calc(var(--text-display)*1.35),17svh)]"
+            initial={reduce ? false : { opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
+            className="relative mb-[clamp(1.75rem,3.5svh,2.5rem)] w-[min(86vw,21.5rem)] sm:w-[24rem]"
           >
-            <motion.div style={{ x: drift }}>
-              <MarqueeRow text={rows[0]} serif reverse={false} still={reduce} />
-            </motion.div>
-            <motion.div style={{ x: driftBack }}>
-              <MarqueeRow text={rows[1] ?? rows[0]} serif={false} reverse still={reduce} />
-            </motion.div>
+            <div
+              aria-hidden="true"
+              className="absolute -inset-4 -z-10 rounded-[calc(var(--radius-card)+0.75rem)] blur-2xl"
+              style={{
+                background:
+                  "radial-gradient(65% 65% at 50% 42%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 75%)",
+              }}
+            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[0_2rem_4.5rem_-1.5rem_rgba(0,0,0,0.9),0_0_0_1px_color-mix(in_srgb,var(--accent)_32%,transparent)]">
+              <MotionMedia
+                src={imageSrc}
+                alt={imageAlt}
+                fetchPriority="high"
+                decoding="async"
+                initial={reduce ? false : { scale: 1.05 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 1.2, ease: EXPO_OUT, delay: introDelay }}
+                className="size-full object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(12,11,9,0.08)_0%,transparent_38%,rgba(12,11,9,0.52)_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 shadow-[inset_0_1px_0_color-mix(in_srgb,#fff4d2_28%,transparent)]"
+              />
+            </div>
           </motion.div>
         )}
 
-        <motion.div style={{ scale, clipPath: clip }} className="absolute inset-0 z-10 origin-center overflow-hidden will-change-transform">
-          <MotionMedia
-            src={imageSrc}
-            alt={imageAlt}
-            decoding="async"
-            initial={reduce ? false : { scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.6, ease: EXPO_OUT, delay: introDelay }}
-            className="absolute inset-0 size-full object-cover object-[50%_30%]"
-          />
-          <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
-          {signaturePaths.length > 0 && (
-            <svg aria-hidden="true" viewBox="0 0 400 120" fill="none" className="absolute left-1/2 top-1/2 w-[84%] -translate-x-1/2 -translate-y-1/2 text-white">
-              {signaturePaths.map((d, i) => (
-                <motion.path
-                  key={i}
-                  d={d}
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  vectorEffect="non-scaling-stroke"
-                  style={{ pathLength: draw, opacity: draw }}
-                />
-              ))}
-            </svg>
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: EXPO_OUT, delay: introDelay + 0.12 }}
+          className="flex flex-col items-center gap-[0.625rem]"
+        >
+          {title && (
+            <h1
+              className="bg-[linear-gradient(135deg,#fff3cd_0%,var(--accent)_45%,#b58d26_100%)] bg-clip-text font-sans text-[clamp(2.25rem,8vw,3.75rem)] font-semibold normal-case leading-[1.04] tracking-[-0.025em] text-transparent"
+              style={{ fontFamily: "var(--font-body)" }}
+            >
+              {title}
+            </h1>
+          )}
+          {eyebrow && (
+            <p className="text-[clamp(0.95rem,2.6vw,1.125rem)] font-normal tracking-[0.06em] text-foreground/78">
+              {eyebrow}
+            </p>
           )}
         </motion.div>
 
-        <motion.div
-          style={{ opacity: contentOpacity, y: contentY, pointerEvents: contentEvents }}
-          className="absolute inset-x-0 bottom-0 z-20 pb-[clamp(2rem,5svh,3.5rem)] text-white"
-        >
-          <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,2.5rem)] lg:flex-row lg:items-end lg:justify-between">
-            <div className="min-w-0 lg:max-w-[62%]">
-              {eyebrow && (
-                <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.1} inViewMargin="0px" className="mb-[clamp(0.75rem,1.5vw,1.25rem)] w-fit max-w-full">
-                  <p className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-white/70">{eyebrow}</p>
-                </ColorBlockReveal>
-              )}
-              {title && (
-                <JetexTitle as="h1" heavy={title} delay={introDelay + 0.25} inViewMargin="0px" className="text-balance text-[length:calc(var(--text-display)*1.2)] leading-[0.86]" />
-              )}
-              {serifTitle && (
-                <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.4} inViewMargin="0px" className="mt-[clamp(0.5rem,1.2vw,1rem)] w-fit max-w-full pb-[0.1em]">
-                  <p className="text-balance font-serif text-[length:var(--text-h3)] font-normal italic leading-[1.1] text-white/85">{serifTitle}</p>
-                </ColorBlockReveal>
-              )}
-            </div>
-            {(primaryButton || secondaryButton) && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay + 0.5 }}
-                className="flex flex-wrap items-center gap-3 lg:shrink-0 lg:pb-[0.4rem]"
+        {(primaryButton || secondaryButton) && (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: EXPO_OUT, delay: introDelay + 0.24 }}
+            className="mt-[clamp(1.75rem,3.5svh,2.5rem)] flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-center"
+          >
+            {primaryButton && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (vCard) {
+                    downloadVCard(vCard);
+                  } else {
+                    handleMessageClick(primaryButton.href);
+                  }
+                }}
+                className="btn-primary min-h-[3.5rem] w-full px-7 text-[0.9375rem] font-semibold tracking-[0.05em] sm:w-auto sm:min-w-[13.5rem]"
               >
-                {primaryButton && (
-                  <div className="flex">
-                    <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary" />
-                  </div>
-                )}
-                {secondaryButton && (
-                  <div className="flex">
-                    <CharacterStaggerButton unstyled text={secondaryButton.text} href={secondaryButton.href} className="btn-secondary" />
-                  </div>
-                )}
-              </motion.div>
+                <Download className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <span>{primaryButton.text}</span>
+              </button>
             )}
-          </div>
-        </motion.div>
+            {secondaryButton && (
+              <a
+                href={secondaryButton.href}
+                onClick={(event) => {
+                  if (secondaryButton.href.startsWith("#")) {
+                    event.preventDefault();
+                    handleMessageClick(secondaryButton.href);
+                  }
+                }}
+                className="btn-secondary min-h-[3.5rem] w-full px-7 text-[0.9375rem] font-semibold tracking-[0.05em] sm:w-auto sm:min-w-[13.5rem]"
+              >
+                <span>{secondaryButton.text}</span>
+                <ArrowDown className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              </a>
+            )}
+          </motion.div>
+        )}
       </div>
     </section>
   );

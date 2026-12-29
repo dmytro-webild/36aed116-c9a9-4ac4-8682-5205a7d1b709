@@ -10,14 +10,14 @@
 /* webild:theme-ai */
 :root {
   --primary-cta: #d4af37;
-  --primary-cta-text: #050505;
-  --secondary-cta: #1a1a1a;
-  --secondary-cta-text: #858585;
+  --primary-cta-text: #0b0a08;
+  --secondary-cta: #161411;
+  --secondary-cta-text: #faf6ee;
   --background-accent: #d4af37;
 
-  --background: #050505;
-  --foreground: #fdfbf7;
-  --card: #131313;
+  --background: #0c0b09;
+  --foreground: #faf6ee;
+  --card: #161411;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,16 +25,16 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #131313;
-  --muted-foreground: #aeacaa;
+  --muted: #1b1814;
+  --muted-foreground: #b8ae9c;
   --accent: var(--background-accent);
-  --accent-foreground: #050505;
-  --deep: #000000;
-  --deep-foreground: #fdfbf7;
+  --accent-foreground: #0b0a08;
+  --deep: #070605;
+  --deep-foreground: #faf6ee;
   --destructive: #f26a1b;
   --destructive-foreground: #0b0b0c;
-  --border: #242424;
-  --input: #242424;
+  --border: #2c261c;
+  --input: #2c261c;
   --ring: var(--primary-cta);
 
   --font-heading: "Instrument Serif", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -120,14 +120,24 @@
     color: var(--accent-foreground);
   }
 
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--deep);
+  }
+
   body {
     margin: 0;
     background-color: var(--background);
+    background-image:
+      radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, #2c261d 55%, transparent), transparent 68%),
+      linear-gradient(180deg, #1b1916 0%, #12100d 42%, #090807 100%);
+    background-attachment: scroll;
     color: var(--foreground);
     font-family: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     letter-spacing: 0;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -147,37 +157,45 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.125rem;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
     border-radius: var(--radius-button);
-    font-family: var(--font-label);
+    font-family: var(--font-body);
     font-size: 0.9375rem;
-    font-weight: 800;
-    font-stretch: 80%;
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: 0.04em;
     text-align: center;
     text-transform: var(--label-case);
     white-space: nowrap;
     cursor: pointer;
     transition:
-      transform 0.9s var(--ease-out),
-      box-shadow 0.9s var(--ease-out),
+      transform 0.6s var(--ease-out),
+      box-shadow 0.6s var(--ease-out),
       background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
   }
 
   .btn-primary {
-    background: linear-gradient(118deg, color-mix(in srgb, var(--primary) 70%, white), var(--primary) 55%, color-mix(in srgb, var(--primary) 82%, var(--muted-foreground)));
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--primary) 72%, #fff8dc) 0%,
+      var(--primary) 48%,
+      color-mix(in srgb, var(--primary) 78%, #6d500d) 100%
+    );
     color: var(--primary-foreground);
-    box-shadow: 0 0.5rem 1.25rem -0.75rem color-mix(in srgb, var(--deep) 60%, transparent), inset 0 1px 0 color-mix(in srgb, white 70%, transparent);
+    box-shadow:
+      0 0.75rem 2rem -0.85rem color-mix(in srgb, var(--primary) 55%, transparent),
+      inset 0 1px 0 color-mix(in srgb, white 55%, transparent);
   }
 
   .btn-secondary {
-    background: transparent;
-    color: currentColor;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
+    color: var(--foreground);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
   }
 
   .btn-primary:hover,
@@ -187,9 +205,17 @@
     transform: translateY(-2px);
   }
 
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    box-shadow:
+      0 1rem 2.5rem -0.75rem color-mix(in srgb, var(--primary) 70%, transparent),
+      inset 0 1px 0 color-mix(in srgb, white 65%, transparent);
+  }
+
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    box-shadow: inset 0 0 0 1px currentColor;
+    box-shadow: inset 0 0 0 1px var(--accent);
+    color: var(--accent);
   }
 
   .btn-label {
