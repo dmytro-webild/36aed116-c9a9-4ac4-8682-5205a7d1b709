@@ -50,6 +50,24 @@ export default function Layout() {
         <FooterTabPanel
           brand="Charles Ewing"
           copyright="© 2026"
+          socials={[
+            {
+              name: "Instagram",
+              href: "https://www.instagram.com/chuckytradess/",
+            },
+            {
+              name: "YouTube",
+              href: "https://www.youtube.com/@CHUCKYTRADESS",
+            },
+            {
+              name: "Discord",
+              href: "https://discord.gg/aPhVyEeRV5",
+            },
+            {
+              name: "TikTok",
+              href: "https://www.tiktok.com/@chuckytradess",
+            },
+          ]}
         />
       </div>
     </div>
