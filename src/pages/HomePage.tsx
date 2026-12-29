@@ -32,7 +32,7 @@ export default function HomePage() {
             title: "Entrepreneur | AI & Automation",
             email: "kairossystems.inquiries@gmail.com",
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-handsome-confident-businessman-black-wall_176420-3459.jpg?_wi=1"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798512720548-blt99q7f.png"
           imageAlt="Portrait of Charles Ewing in a black suit"
           ariaLabel="Introduction"
         />
