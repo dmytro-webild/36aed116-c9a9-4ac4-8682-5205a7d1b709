@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { SectionDivider } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -36,10 +37,7 @@ const AboutTwoVoiceStatement = ({
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="mx-auto mb-[clamp(2.5rem,5vw,3.5rem)] h-px w-[min(100%,44rem)] bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--accent)_38%,transparent),transparent)]"
-      />
+      <SectionDivider className="mb-[clamp(2.5rem,5vw,3.5rem)]" />
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +53,7 @@ const AboutTwoVoiceStatement = ({
               </span>
             )}
             {monogram && label && (
-              <span aria-hidden="true" className="h-3 w-px bg-accent/35" />
+              <span aria-hidden="true" className="h-3 w-px bg-foreground/30" />
             )}
             {label && (
               <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.18em] text-muted-foreground">

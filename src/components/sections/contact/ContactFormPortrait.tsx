@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { Mail, Send } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { CornerBrackets, SectionDivider } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -64,6 +65,7 @@ const ContactFormPortrait = ({
         className,
       )}
     >
+      <SectionDivider className="mb-[clamp(2.5rem,5vw,3.5rem)]" />
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +75,7 @@ const ContactFormPortrait = ({
       >
         <div className="mb-[clamp(1.75rem,3.5vw,2.5rem)] flex flex-col items-center gap-3 text-center">
           {label && (
-            <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.18em] text-accent/85">
+            <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.18em] text-foreground/72">
               {label}
             </p>
           )}
@@ -96,20 +98,14 @@ const ContactFormPortrait = ({
         <div className="relative isolate">
           <div
             aria-hidden="true"
-            className="ambient-glow-1 pointer-events-none absolute -left-20 -top-20 -z-10 h-[20rem] w-[20rem] rounded-full blur-[90px] sm:-left-28 sm:-top-24 sm:h-[24rem] sm:w-[24rem]"
+            className="ambient-glow-3 pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(36rem,110vw)] w-[min(36rem,110vw)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[115px] sm:h-[42rem] sm:w-[42rem]"
             style={{
               background:
-                "radial-gradient(circle, rgba(212, 175, 55, 0.42) 0%, rgba(196, 134, 28, 0.2) 45%, transparent 72%)",
+                "radial-gradient(circle, rgba(27, 107, 122, 0.38) 0%, rgba(27, 107, 122, 0.16) 46%, transparent 74%)",
             }}
           />
-          <div
-            aria-hidden="true"
-            className="ambient-glow-2 pointer-events-none absolute -bottom-20 -right-20 -z-10 h-[21rem] w-[21rem] rounded-full blur-[95px] sm:-bottom-24 sm:-right-28 sm:h-[25rem] sm:w-[25rem]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(240, 196, 81, 0.36) 0%, rgba(168, 106, 20, 0.22) 46%, transparent 74%)",
-            }}
-          />
+
+          <CornerBrackets />
 
           <div className="liquid-glass rounded-[1.5rem] p-[clamp(1.5rem,4vw,2.5rem)]">
             <form onSubmit={form.onSubmit} className="flex flex-col gap-5">
@@ -159,7 +155,7 @@ const ContactFormPortrait = ({
                 </button>
 
                 {form.sent && (
-                  <p role="status" className="text-center text-[length:var(--text-small)] text-accent">
+                  <p role="status" className="text-center text-[length:var(--text-small)] text-foreground">
                     {successText}
                   </p>
                 )}
@@ -178,9 +174,9 @@ const ContactFormPortrait = ({
           <div className="mt-6 flex justify-center">
             <a
               href={`mailto:${email}`}
-              className="liquid-glass liquid-glass-interactive inline-flex max-w-full items-center gap-2.5 rounded-full px-5 py-3 text-[0.9375rem] font-medium text-foreground/95 hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+              className="liquid-glass liquid-glass-interactive inline-flex max-w-full items-center gap-2.5 rounded-full px-5 py-3 text-[0.9375rem] font-medium text-foreground/95 hover:text-white focus-visible:text-white focus-visible:outline-none"
             >
-              <Mail className="size-4 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
+              <Mail className="size-4 shrink-0 text-foreground" strokeWidth={2} aria-hidden="true" />
               <span className="break-all">{email}</span>
             </a>
           </div>

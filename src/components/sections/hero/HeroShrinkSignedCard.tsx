@@ -3,8 +3,12 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ArrowDown, Download } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
+import { CornerBrackets } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+const OUTER_TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
+const INNER_TICKS = Array.from({ length: 60 }, (_, i) => i * 6);
 
 type HeroButton = { text: string; href: string };
 
@@ -90,17 +94,10 @@ const HeroShrinkSignedCard = ({
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div
-          className="absolute left-1/2 top-[34%] h-[min(36rem,92vw)] w-[min(36rem,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+          className="ambient-glow-1 absolute left-1/2 top-[34%] h-[min(36rem,92vw)] w-[min(36rem,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[110px]"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 0%, color-mix(in srgb, var(--accent) 9%, transparent) 42%, transparent 72%)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-[40%]"
-          style={{
-            background:
-              "radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, #f5e6c4 6%, transparent), transparent 72%)",
+              "radial-gradient(circle, rgba(169, 199, 219, 0.28) 0%, rgba(169, 199, 219, 0.12) 44%, transparent 74%)",
           }}
         />
       </div>
@@ -111,17 +108,92 @@ const HeroShrinkSignedCard = ({
             initial={reduce ? false : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
-            className="relative mb-[clamp(1.75rem,3.5svh,2.5rem)] w-[min(86vw,21.5rem)] sm:w-[24rem]"
+            className="relative mb-[clamp(3.25rem,13.5vw,5rem)] w-[min(60vw,21.5rem)] sm:mb-[4.25rem] sm:w-[24rem]"
           >
             <div
               aria-hidden="true"
-              className="absolute -inset-4 -z-10 rounded-[calc(var(--radius-card)+0.75rem)] blur-2xl"
-              style={{
-                background:
-                  "radial-gradient(65% 65% at 50% 42%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 75%)",
-              }}
-            />
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[0_2rem_4.5rem_-1.5rem_rgba(0,0,0,0.9),0_0_0_1px_color-mix(in_srgb,var(--accent)_32%,transparent)]">
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(96vw,36.5rem)] -translate-x-1/2 -translate-y-1/2"
+            >
+              <svg viewBox="0 0 400 400" className="hud-ring-outer size-full overflow-visible">
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="194"
+                  fill="none"
+                  stroke="rgba(234, 244, 250, 0.24)"
+                  strokeWidth="0.85"
+                />
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="194"
+                  fill="none"
+                  stroke="rgba(234, 244, 250, 0.48)"
+                  strokeWidth="1.25"
+                  strokeDasharray="48 256"
+                  strokeDashoffset="24"
+                />
+                {OUTER_TICKS.map((deg) => {
+                  const isMajor = deg % 90 === 0;
+                  return (
+                    <line
+                      key={deg}
+                      x1="200"
+                      y1={isMajor ? "2" : "6"}
+                      x2="200"
+                      y2={isMajor ? "12" : "10"}
+                      stroke={isMajor ? "rgba(234, 244, 250, 0.65)" : "rgba(234, 244, 250, 0.32)"}
+                      strokeWidth={isMajor ? "1.1" : "0.75"}
+                      transform={`rotate(${deg} 200 200)`}
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(88vw,32rem)] -translate-x-1/2 -translate-y-1/2"
+            >
+              <svg viewBox="0 0 400 400" className="hud-ring-inner size-full overflow-visible">
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="186"
+                  fill="none"
+                  stroke="rgba(234, 244, 250, 0.32)"
+                  strokeWidth="0.75"
+                  strokeDasharray="4 6"
+                />
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="192"
+                  fill="none"
+                  stroke="rgba(234, 244, 250, 0.2)"
+                  strokeWidth="0.65"
+                />
+                {INNER_TICKS.map((deg) => {
+                  const isFifth = deg % 30 === 0;
+                  return (
+                    <line
+                      key={deg}
+                      x1="200"
+                      y1={isFifth ? "10" : "14"}
+                      x2="200"
+                      y2="18"
+                      stroke={isFifth ? "rgba(234, 244, 250, 0.58)" : "rgba(234, 244, 250, 0.26)"}
+                      strokeWidth={isFifth ? "1" : "0.65"}
+                      transform={`rotate(${deg} 200 200)`}
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+
+            <CornerBrackets />
+
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] border border-foreground/35 bg-card shadow-[0_2rem_4.5rem_-1.5rem_rgba(2,6,12,0.88)]">
               <MotionMedia
                 src={imageSrc}
                 alt={imageAlt}
@@ -134,11 +206,11 @@ const HeroShrinkSignedCard = ({
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(12,11,9,0.08)_0%,transparent_38%,rgba(12,11,9,0.52)_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,16,0.08)_0%,transparent_38%,rgba(7,11,16,0.48)_100%)]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 shadow-[inset_0_1px_0_color-mix(in_srgb,#fff4d2_28%,transparent)]"
+                className="pointer-events-none absolute inset-0 shadow-[inset_0_1px_0_rgba(234,244,250,0.4)]"
               />
             </div>
           </motion.div>
@@ -197,7 +269,7 @@ const HeroShrinkSignedCard = ({
                     handleMessageClick(secondaryButton.href);
                   }
                 }}
-                className="liquid-glass liquid-glass-interactive inline-flex min-h-[3.5rem] w-full items-center justify-center gap-2.5 rounded-full px-7 text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.05em] text-foreground hover:text-accent focus-visible:text-accent focus-visible:outline-none sm:w-auto sm:min-w-[13.5rem]"
+                className="liquid-glass liquid-glass-interactive inline-flex min-h-[3.5rem] w-full items-center justify-center gap-2.5 rounded-full px-7 text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.05em] text-foreground hover:text-white focus-visible:text-white focus-visible:outline-none sm:w-auto sm:min-w-[13.5rem]"
               >
                 <span>{secondaryButton.text}</span>
                 <ArrowDown className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />

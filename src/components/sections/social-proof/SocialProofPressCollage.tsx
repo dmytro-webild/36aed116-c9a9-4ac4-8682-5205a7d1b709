@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { SectionDivider } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -73,13 +74,13 @@ const SocialIcon = ({ name }: { name: string }) => {
 };
 
 const socialButtonClassName =
-  "liquid-glass liquid-glass-interactive group flex min-h-[3.75rem] min-w-[11.75rem] items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[0.95rem] font-medium tracking-[0.04em] text-foreground hover:text-accent focus-visible:text-accent focus-visible:outline-none";
+  "liquid-glass liquid-glass-interactive group flex min-h-[3.75rem] min-w-[11.75rem] items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[0.95rem] font-medium tracking-[0.04em] text-foreground hover:text-white focus-visible:text-white focus-visible:outline-none";
 
 const SocialButton = ({ item, ariaHidden }: { item: SocialPlatform; ariaHidden?: boolean }) => {
   const validHref = getValidHref(item.href);
   const content = (
     <>
-      <span className="text-accent transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+      <span className="text-foreground transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
         <SocialIcon name={item.name} />
       </span>
       <span className="whitespace-nowrap">{item.name}</span>
@@ -135,6 +136,10 @@ const SocialProofPressCollage = ({
         className,
       )}
     >
+      <div className="px-[var(--gutter)]">
+        <SectionDivider className="mb-[clamp(2.5rem,5vw,3.5rem)]" />
+      </div>
+
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -143,7 +148,7 @@ const SocialProofPressCollage = ({
         className="mx-auto mb-[clamp(2rem,4vw,3rem)] flex w-[var(--container)] flex-col items-center gap-3 text-center"
       >
         {label && (
-          <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.18em] text-accent/85">
+          <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.18em] text-foreground/72">
             {label}
           </p>
         )}
@@ -162,6 +167,16 @@ const SocialProofPressCollage = ({
           </p>
         )}
       </motion.div>
+
+      <div className="relative isolate">
+        <div
+          aria-hidden="true"
+          className="ambient-glow-2 pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(22rem,70vw)] w-[min(46rem,96vw)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(59, 110, 165, 0.38) 0%, rgba(59, 110, 165, 0.16) 46%, transparent 74%)",
+          }}
+        />
 
       {reduce ? (
         <ul className="mx-auto flex w-[var(--container)] flex-wrap items-center justify-center gap-3.5">
@@ -190,6 +205,7 @@ const SocialProofPressCollage = ({
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 };
