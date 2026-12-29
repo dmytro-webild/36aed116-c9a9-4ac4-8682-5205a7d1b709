@@ -2,7 +2,7 @@ import { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Send } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -21,6 +21,7 @@ type ContactFormPortraitProps = {
   heavyTitle?: string;
   serifTitle?: string;
   description?: string;
+  email?: string;
   fields?: Field[];
   submitText?: string;
   successText?: string;
@@ -32,7 +33,7 @@ type ContactFormPortraitProps = {
 
 const defaultFields: Field[] = [
   { name: "name", label: "Name", type: "text", placeholder: "Your name", required: true },
-  { name: "email", label: "Email", type: "email", placeholder: "", required: true },
+  { name: "email", label: "Email", type: "email", placeholder: "you@example.com", required: true },
   { name: "message", label: "Message", type: "textarea", placeholder: "What would you like to connect about?", required: true },
 ];
 
@@ -41,6 +42,7 @@ const ContactFormPortrait = ({
   heavyTitle = "Get In",
   serifTitle = "Touch",
   description,
+  email,
   fields = defaultFields,
   submitText = "Send",
   successText = "Thank you. Your message has been sent.",
@@ -58,19 +60,10 @@ const ContactFormPortrait = ({
     <section
       aria-label={ariaLabel ?? [heavyTitle, serifTitle].filter(Boolean).join(" ")}
       className={cn(
-        "relative px-[var(--gutter)] pb-[clamp(5rem,10vw,8rem)] pt-[clamp(4rem,8vw,6.5rem)] text-foreground",
+        "relative overflow-x-clip px-[var(--gutter)] pb-[clamp(5rem,10vw,8rem)] pt-[clamp(4rem,8vw,6.5rem)] text-foreground",
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 mx-auto h-[30rem] w-[min(92vw,42rem)] -translate-y-1/2 rounded-full blur-[110px]"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 72%)",
-        }}
-      />
-
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -100,67 +93,98 @@ const ContactFormPortrait = ({
           )}
         </div>
 
-        <div className="rounded-[calc(var(--radius-card)+0.35rem)] border border-accent/22 bg-[linear-gradient(165deg,color-mix(in_srgb,var(--card)_92%,var(--accent)_4%)_0%,color-mix(in_srgb,var(--deep)_88%,transparent)_100%)] p-[clamp(1.5rem,4vw,2.5rem)] shadow-[0_1.75rem_4rem_-1.75rem_rgba(0,0,0,0.9),inset_0_1px_0_color-mix(in_srgb,#fff4d2_12%,transparent)] backdrop-blur-xl">
-          <form onSubmit={form.onSubmit} className="flex flex-col gap-5">
-            {form.honeypot}
-            {fields.map((field) => (
-              <div key={field.name} className="flex flex-col gap-2">
-                <label
-                  htmlFor={`${formId}-${field.name}`}
-                  className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.14em] text-foreground/72"
+        <div className="relative isolate">
+          <div
+            aria-hidden="true"
+            className="ambient-glow-1 pointer-events-none absolute -left-20 -top-20 -z-10 h-[20rem] w-[20rem] rounded-full blur-[90px] sm:-left-28 sm:-top-24 sm:h-[24rem] sm:w-[24rem]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(212, 175, 55, 0.42) 0%, rgba(196, 134, 28, 0.2) 45%, transparent 72%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="ambient-glow-2 pointer-events-none absolute -bottom-20 -right-20 -z-10 h-[21rem] w-[21rem] rounded-full blur-[95px] sm:-bottom-24 sm:-right-28 sm:h-[25rem] sm:w-[25rem]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(240, 196, 81, 0.36) 0%, rgba(168, 106, 20, 0.22) 46%, transparent 74%)",
+            }}
+          />
+
+          <div className="liquid-glass rounded-[1.5rem] p-[clamp(1.5rem,4vw,2.5rem)]">
+            <form onSubmit={form.onSubmit} className="flex flex-col gap-5">
+              {form.honeypot}
+              {fields.map((field) => (
+                <div key={field.name} className="flex flex-col gap-2">
+                  <label
+                    htmlFor={`${formId}-${field.name}`}
+                    className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.14em] text-foreground/82"
+                  >
+                    {field.label}
+                  </label>
+                  {field.type === "textarea" ? (
+                    <textarea
+                      id={`${formId}-${field.name}`}
+                      name={field.name}
+                      placeholder={field.placeholder}
+                      required={field.required}
+                      rows={4}
+                      className="liquid-glass-input w-full resize-none rounded-[0.875rem] px-4 py-3.5 text-[1rem] leading-[1.5] text-foreground placeholder:text-foreground/45 outline-none"
+                    />
+                  ) : (
+                    <input
+                      id={`${formId}-${field.name}`}
+                      name={field.name}
+                      type={field.type ?? "text"}
+                      placeholder={field.placeholder}
+                      autoComplete={field.type === "email" ? "email" : field.name === "name" ? "name" : undefined}
+                      required={field.required}
+                      className="liquid-glass-input min-h-[3.25rem] w-full rounded-[0.875rem] px-4 py-3 text-[1rem] text-foreground placeholder:text-foreground/45 outline-none"
+                    />
+                  )}
+                </div>
+              ))}
+
+              <div className="flex flex-col gap-3 pt-2">
+                <button
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  aria-live="polite"
+                  className="btn-primary min-h-[3.5rem] w-full px-7 text-[0.9375rem] font-semibold tracking-[0.08em] disabled:cursor-not-allowed disabled:opacity-75"
                 >
-                  {field.label}
-                </label>
-                {field.type === "textarea" ? (
-                  <textarea
-                    id={`${formId}-${field.name}`}
-                    name={field.name}
-                    placeholder={field.placeholder}
-                    required={field.required}
-                    rows={4}
-                    className="w-full resize-none rounded-[var(--radius-button)] border border-border bg-deep/55 px-4 py-3.5 text-[1rem] leading-[1.5] text-foreground placeholder:text-muted-foreground/55 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent/70 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
-                  />
-                ) : (
-                  <input
-                    id={`${formId}-${field.name}`}
-                    name={field.name}
-                    type={field.type ?? "text"}
-                    placeholder={field.placeholder}
-                    autoComplete={field.type === "email" ? "email" : field.name === "name" ? "name" : undefined}
-                    required={field.required}
-                    className="min-h-[3.25rem] w-full rounded-[var(--radius-button)] border border-border bg-deep/55 px-4 py-3 text-[1rem] text-foreground placeholder:text-muted-foreground/55 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent/70 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
-                  />
+                  <span>{form.sending ? sendingText : form.sent ? "Sent" : submitText}</span>
+                  {!form.sending && !form.sent && (
+                    <Send className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                  )}
+                </button>
+
+                {form.sent && (
+                  <p role="status" className="text-center text-[length:var(--text-small)] text-accent">
+                    {successText}
+                  </p>
+                )}
+
+                {form.failed && (
+                  <p role="alert" className="text-center text-[length:var(--text-small)] text-destructive">
+                    {errorText}
+                  </p>
                 )}
               </div>
-            ))}
-
-            <div className="flex flex-col gap-3 pt-2">
-              <button
-                type="submit"
-                disabled={form.sent || form.sending}
-                aria-live="polite"
-                className="btn-primary min-h-[3.5rem] w-full px-7 text-[0.9375rem] font-semibold tracking-[0.08em] disabled:cursor-not-allowed disabled:opacity-75"
-              >
-                <span>{form.sending ? sendingText : form.sent ? "Sent" : submitText}</span>
-                {!form.sending && !form.sent && (
-                  <Send className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                )}
-              </button>
-
-              {form.sent && (
-                <p role="status" className="text-center text-[length:var(--text-small)] text-accent">
-                  {successText}
-                </p>
-              )}
-
-              {form.failed && (
-                <p role="alert" className="text-center text-[length:var(--text-small)] text-destructive">
-                  {errorText}
-                </p>
-              )}
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
+
+        {email && (
+          <div className="mt-6 flex justify-center">
+            <a
+              href={`mailto:${email}`}
+              className="liquid-glass liquid-glass-interactive inline-flex max-w-full items-center gap-2.5 rounded-full px-5 py-3 text-[0.9375rem] font-medium text-foreground/95 hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+            >
+              <Mail className="size-4 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
+              <span className="break-all">{email}</span>
+            </a>
+          </div>
+        )}
       </motion.div>
     </section>
   );
