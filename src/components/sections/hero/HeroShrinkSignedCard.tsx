@@ -108,7 +108,7 @@ const HeroShrinkSignedCard = ({
             initial={reduce ? false : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
-            className="relative mb-[clamp(3.25rem,13.5vw,5rem)] w-[min(60vw,21.5rem)] sm:mb-[4.25rem] sm:w-[24rem]"
+            className="relative mb-[clamp(2rem,8.5vw,3rem)] w-[min(68vw,23rem)] sm:mb-[2.75rem] sm:w-[25rem]"
           >
             <div
               aria-hidden="true"
@@ -191,9 +191,9 @@ const HeroShrinkSignedCard = ({
               </svg>
             </div>
 
-            <CornerBrackets />
+            <CornerBrackets className="-inset-3 opacity-45" />
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] border border-foreground/35 bg-card shadow-[0_2rem_4.5rem_-1.5rem_rgba(2,6,12,0.88)]">
+            <div className="hero-portrait-blend relative aspect-[4/5] w-full overflow-hidden">
               <MotionMedia
                 src={imageSrc}
                 alt={imageAlt}
@@ -202,15 +202,19 @@ const HeroShrinkSignedCard = ({
                 initial={reduce ? false : { scale: 1.05 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.2, ease: EXPO_OUT, delay: introDelay }}
-                className="size-full object-cover object-top"
+                className="size-full object-cover object-top brightness-[0.95] contrast-[1.06] saturate-[0.88]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,16,0.08)_0%,transparent_38%,rgba(7,11,16,0.48)_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,transparent_42%,rgba(13,24,36,0.38)_100%)]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 shadow-[inset_0_1px_0_rgba(234,244,250,0.4)]"
+                className="pointer-events-none absolute inset-0 bg-[rgba(169,199,219,0.12)] mix-blend-soft-light"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(27,42,56,0.18)_0%,transparent_24%,transparent_54%,rgba(7,11,16,0.68)_100%)]"
               />
             </div>
           </motion.div>
@@ -224,7 +228,7 @@ const HeroShrinkSignedCard = ({
         >
           {title && (
             <h1
-              className="bg-[linear-gradient(135deg,#fff3cd_0%,var(--accent)_45%,#b58d26_100%)] bg-clip-text px-1 pb-[0.22em] font-sans text-[clamp(2.25rem,8vw,3.75rem)] font-semibold normal-case leading-[1.24] tracking-[-0.025em] text-transparent"
+              className="bg-[linear-gradient(135deg,#f4fbff_0%,var(--foreground)_45%,var(--accent)_100%)] bg-clip-text px-1 pb-[0.22em] font-sans text-[clamp(2.25rem,8vw,3.75rem)] font-semibold normal-case leading-[1.24] tracking-[-0.025em] text-transparent"
               style={{ fontFamily: "var(--font-body)" }}
             >
               {title}

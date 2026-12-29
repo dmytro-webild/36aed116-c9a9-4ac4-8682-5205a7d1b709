@@ -54,7 +54,7 @@ const NavbarMonogramSilver = ({
         href="#hero"
         aria-label={brand}
         data-nav-chrome
-        className="liquid-glass liquid-glass-interactive fixed left-[var(--gutter)] top-4 z-[80] flex h-11 items-center rounded-full px-4 text-accent hover:text-[#fff3cd] focus-visible:outline-none"
+        className="liquid-glass liquid-glass-interactive fixed left-[var(--gutter)] top-4 z-[80] flex h-11 items-center rounded-full px-4 text-accent hover:text-white focus-visible:text-white focus-visible:outline-none"
       >
         <span className="font-serif text-[1.2rem] italic leading-none tracking-[0.04em]">
           {monogramText}
