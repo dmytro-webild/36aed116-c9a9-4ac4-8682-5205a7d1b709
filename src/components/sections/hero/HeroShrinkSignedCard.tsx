@@ -1,14 +1,11 @@
+import { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ArrowDown, Download } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
-import { CornerBrackets } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const OUTER_TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
-const INNER_TICKS = Array.from({ length: 60 }, (_, i) => i * 6);
 
 type HeroButton = { text: string; href: string };
 
@@ -72,6 +69,11 @@ const HeroShrinkSignedCard = ({
   className,
 }: HeroShrinkSignedCardProps) => {
   const reduce = useReducedMotion() ?? false;
+  const orbitId = useId();
+  const primaryArcId = `${orbitId}-primary-arc`;
+  const echoArcId = `${orbitId}-echo-arc`;
+  const innerArcId = `${orbitId}-inner-arc`;
+  const glowFilterId = `${orbitId}-glow`;
 
   const handleMessageClick = (href: string) => {
     if (!href.startsWith("#")) return;
@@ -108,113 +110,144 @@ const HeroShrinkSignedCard = ({
             initial={reduce ? false : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
-            className="relative mb-[clamp(2rem,8.5vw,3rem)] w-[min(68vw,23rem)] sm:mb-[2.75rem] sm:w-[25rem]"
+            className="relative mb-[clamp(1.75rem,7vw,2.5rem)] w-[min(68vw,22rem)] sm:mb-[2.25rem] sm:w-[23.5rem]"
           >
+            {/* Subtle ice-blue backlight halo behind the cutout portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(96vw,36.5rem)] -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute left-1/2 top-[44%] -z-20 aspect-square w-[min(86vw,30rem)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[64px]"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(169, 199, 219, 0.2) 0%, rgba(59, 110, 165, 0.12) 46%, transparent 74%)",
+              }}
+            />
+
+            {/* Primary minimal glowing orbital circle */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[48%] -z-10 aspect-square w-[min(92vw,33.5rem)] -translate-x-1/2 -translate-y-1/2"
             >
               <svg viewBox="0 0 400 400" className="hud-ring-outer size-full overflow-visible">
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="194"
-                  fill="none"
-                  stroke="rgba(234, 244, 250, 0.24)"
-                  strokeWidth="0.85"
-                />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="194"
-                  fill="none"
-                  stroke="rgba(234, 244, 250, 0.48)"
-                  strokeWidth="1.25"
-                  strokeDasharray="48 256"
-                  strokeDashoffset="24"
-                />
-                {OUTER_TICKS.map((deg) => {
-                  const isMajor = deg % 90 === 0;
-                  return (
-                    <line
-                      key={deg}
-                      x1="200"
-                      y1={isMajor ? "2" : "6"}
-                      x2="200"
-                      y2={isMajor ? "12" : "10"}
-                      stroke={isMajor ? "rgba(234, 244, 250, 0.65)" : "rgba(234, 244, 250, 0.32)"}
-                      strokeWidth={isMajor ? "1.1" : "0.75"}
-                      transform={`rotate(${deg} 200 200)`}
-                    />
-                  );
-                })}
-              </svg>
-            </div>
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(88vw,32rem)] -translate-x-1/2 -translate-y-1/2"
-            >
-              <svg viewBox="0 0 400 400" className="hud-ring-inner size-full overflow-visible">
+                <defs>
+                  <linearGradient
+                    id={primaryArcId}
+                    gradientUnits="userSpaceOnUse"
+                    x1="16.83"
+                    y1="232.3"
+                    x2="200"
+                    y2="14"
+                  >
+                    <stop offset="0%" stopColor="rgba(169, 199, 219, 0)" />
+                    <stop offset="55%" stopColor="rgba(169, 199, 219, 0.42)" />
+                    <stop offset="100%" stopColor="rgba(234, 244, 250, 0.92)" />
+                  </linearGradient>
+                  <linearGradient
+                    id={echoArcId}
+                    gradientUnits="userSpaceOnUse"
+                    x1="383.17"
+                    y1="167.7"
+                    x2="200"
+                    y2="386"
+                  >
+                    <stop offset="0%" stopColor="rgba(169, 199, 219, 0)" />
+                    <stop offset="100%" stopColor="rgba(169, 199, 219, 0.32)" />
+                  </linearGradient>
+                  <filter
+                    id={glowFilterId}
+                    filterUnits="userSpaceOnUse"
+                    x="-20"
+                    y="-20"
+                    width="440"
+                    height="440"
+                  >
+                    <feGaussianBlur stdDeviation="2.4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
                 <circle
                   cx="200"
                   cy="200"
                   r="186"
                   fill="none"
-                  stroke="rgba(234, 244, 250, 0.32)"
+                  stroke="rgba(234, 244, 250, 0.12)"
                   strokeWidth="0.75"
-                  strokeDasharray="4 6"
                 />
+                <path
+                  d="M 16.83 232.3 A 186 186 0 0 1 200 14"
+                  fill="none"
+                  stroke={`url(#${primaryArcId})`}
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  filter={`url(#${glowFilterId})`}
+                />
+                <path
+                  d="M 383.17 167.7 A 186 186 0 0 1 200 386"
+                  fill="none"
+                  stroke={`url(#${echoArcId})`}
+                  strokeWidth="0.9"
+                  strokeLinecap="round"
+                />
+                <circle cx="200" cy="14" r="5.5" fill="rgba(169, 199, 219, 0.24)" />
                 <circle
                   cx="200"
-                  cy="200"
-                  r="192"
-                  fill="none"
-                  stroke="rgba(234, 244, 250, 0.2)"
-                  strokeWidth="0.65"
+                  cy="14"
+                  r="2.1"
+                  fill="#f4fbff"
+                  filter={`url(#${glowFilterId})`}
                 />
-                {INNER_TICKS.map((deg) => {
-                  const isFifth = deg % 30 === 0;
-                  return (
-                    <line
-                      key={deg}
-                      x1="200"
-                      y1={isFifth ? "10" : "14"}
-                      x2="200"
-                      y2="18"
-                      stroke={isFifth ? "rgba(234, 244, 250, 0.58)" : "rgba(234, 244, 250, 0.26)"}
-                      strokeWidth={isFifth ? "1" : "0.65"}
-                      transform={`rotate(${deg} 200 200)`}
-                    />
-                  );
-                })}
               </svg>
             </div>
 
-            <CornerBrackets className="-inset-3 opacity-45" />
+            {/* Inner delicate hairline orbital ring */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[48%] -z-10 aspect-square w-[min(82vw,29.5rem)] -translate-x-1/2 -translate-y-1/2"
+            >
+              <svg viewBox="0 0 400 400" className="hud-ring-inner size-full overflow-visible">
+                <defs>
+                  <linearGradient
+                    id={innerArcId}
+                    gradientUnits="userSpaceOnUse"
+                    x1="36"
+                    y1="200"
+                    x2="200"
+                    y2="36"
+                  >
+                    <stop offset="0%" stopColor="rgba(169, 199, 219, 0)" />
+                    <stop offset="100%" stopColor="rgba(234, 244, 250, 0.3)" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="164"
+                  fill="none"
+                  stroke="rgba(169, 199, 219, 0.1)"
+                  strokeWidth="0.65"
+                />
+                <path
+                  d="M 36 200 A 164 164 0 0 1 200 36"
+                  fill="none"
+                  stroke={`url(#${innerArcId})`}
+                  strokeWidth="0.85"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
 
-            <div className="hero-portrait-blend relative aspect-[4/5] w-full overflow-hidden">
+            <div className="hero-portrait-blend relative aspect-[1186/1326] w-full overflow-hidden">
               <MotionMedia
                 src={imageSrc}
                 alt={imageAlt}
                 fetchPriority="high"
                 decoding="async"
-                initial={reduce ? false : { scale: 1.05 }}
+                initial={reduce ? false : { scale: 1.04 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 1.2, ease: EXPO_OUT, delay: introDelay }}
-                className="size-full object-cover object-top brightness-[0.95] contrast-[1.06] saturate-[0.88]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,transparent_42%,rgba(13,24,36,0.38)_100%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[rgba(169,199,219,0.12)] mix-blend-soft-light"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(27,42,56,0.18)_0%,transparent_24%,transparent_54%,rgba(7,11,16,0.68)_100%)]"
+                transition={{ duration: 1.15, ease: EXPO_OUT, delay: introDelay }}
+                className="size-full object-contain object-bottom brightness-[0.94] contrast-[1.04] saturate-[0.88] drop-shadow-[0_18px_40px_rgba(3,8,14,0.58)]"
               />
             </div>
           </motion.div>

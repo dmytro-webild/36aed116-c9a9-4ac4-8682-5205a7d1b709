@@ -32,7 +32,7 @@ export default function HomePage() {
             title: "Entrepreneur | AI & Automation",
             email: "chuckytradess@gmail.com",
           }}
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798512720548-blt99q7f.png"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798523480972-7otr3gdk.png"
           imageAlt="Portrait of Charles Ewing in a black suit"
           ariaLabel="Introduction"
         />
