@@ -66,7 +66,7 @@ const NavbarMonogramSilver = ({
           <a
             href={primaryButton.href}
             className={cn(
-              "liquid-glass liquid-glass-interactive hidden min-h-11 items-center justify-center rounded-full px-5 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-foreground hover:text-accent focus-visible:outline-none lg:inline-flex",
+              "liquid-glass liquid-glass-interactive hidden min-h-11 items-center justify-center rounded-full px-5 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-foreground hover:text-white focus-visible:text-white focus-visible:outline-none lg:inline-flex",
               open && "pointer-events-none opacity-0",
             )}
           >
@@ -80,7 +80,7 @@ const NavbarMonogramSilver = ({
           onClick={() => setOpen((value) => !value)}
           className={cn(
             "liquid-glass liquid-glass-interactive flex size-11 cursor-pointer items-center justify-center rounded-full text-foreground focus-visible:outline-none",
-            open && "border-accent/60 text-accent",
+            open && "border-foreground/65 text-white",
           )}
         >
           <span
@@ -121,12 +121,12 @@ const NavbarMonogramSilver = ({
                     <a
                       href={item.href}
                       onClick={close}
-                      className="group flex items-baseline gap-4 border-b border-white/12 py-4 transition-colors duration-300 hover:border-accent/55"
+                      className="group flex items-baseline gap-4 border-b border-foreground/15 py-4 transition-colors duration-300 hover:border-foreground/55"
                     >
-                      <span aria-hidden="true" className="font-serif text-[1rem] italic text-accent/85">
+                      <span aria-hidden="true" className="font-serif text-[1rem] italic text-foreground/60">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-sans text-[clamp(2rem,8vw,3.5rem)] font-medium leading-none tracking-[-0.02em] text-foreground transition-colors duration-300 group-hover:text-accent">
+                      <span className="font-sans text-[clamp(2rem,8vw,3.5rem)] font-medium leading-none tracking-[-0.02em] text-foreground transition-colors duration-300 group-hover:text-white">
                         {item.name}
                       </span>
                     </a>
@@ -150,7 +150,7 @@ const NavbarMonogramSilver = ({
                         key={item.href}
                         href={item.href}
                         onClick={close}
-                        className="break-all text-[length:var(--text-body)] text-foreground/95 transition-colors duration-300 hover:text-accent"
+                        className="break-all text-[length:var(--text-body)] text-foreground/95 transition-colors duration-300 hover:text-white"
                       >
                         {item.label}
                       </a>
@@ -161,7 +161,7 @@ const NavbarMonogramSilver = ({
                   <a
                     href={primaryButton.href}
                     onClick={close}
-                    className="liquid-glass liquid-glass-interactive inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full px-8 text-[0.9375rem] font-semibold uppercase tracking-[0.06em] text-foreground hover:text-accent focus-visible:outline-none sm:w-auto"
+                    className="liquid-glass liquid-glass-interactive inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full px-8 text-[0.9375rem] font-semibold uppercase tracking-[0.06em] text-foreground hover:text-white focus-visible:text-white focus-visible:outline-none sm:w-auto"
                   >
                     <span>{primaryButton.text}</span>
                   </a>

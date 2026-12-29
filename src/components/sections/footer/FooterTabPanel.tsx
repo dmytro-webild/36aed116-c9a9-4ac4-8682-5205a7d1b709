@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { SectionDivider } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -23,10 +24,7 @@ const FooterTabPanel = ({
       className,
     )}
   >
-    <div
-      aria-hidden="true"
-      className="mx-auto mb-[clamp(1.75rem,3vw,2.5rem)] h-px w-[min(100%,44rem)] bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--accent)_32%,transparent),transparent)]"
-    />
+    <SectionDivider className="mb-[clamp(1.75rem,3vw,2.5rem)]" />
     <div className="mx-auto flex w-full max-w-[44rem] flex-col items-center justify-center gap-1.5 text-center sm:flex-row sm:justify-between">
       <p className="text-[0.9375rem] font-medium tracking-[0.06em] text-foreground/90">
         {brand}

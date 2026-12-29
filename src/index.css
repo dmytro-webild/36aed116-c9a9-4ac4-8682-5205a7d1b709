@@ -10,14 +10,14 @@
 /* webild:theme-ai */
 :root {
   --primary-cta: #d4af37;
-  --primary-cta-text: #0b0a08;
-  --secondary-cta: #161411;
-  --secondary-cta-text: #faf6ee;
+  --primary-cta-text: #070b10;
+  --secondary-cta: #111c27;
+  --secondary-cta-text: #eaf4fa;
   --background-accent: #d4af37;
 
-  --background: #0c0b09;
-  --foreground: #faf6ee;
-  --card: #161411;
+  --background: #070b10;
+  --foreground: #eaf4fa;
+  --card: #0f1720;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,17 +25,17 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1b1814;
-  --muted-foreground: #b8ae9c;
+  --muted: #13202d;
+  --muted-foreground: #a4b8c8;
   --accent: var(--background-accent);
-  --accent-foreground: #0b0a08;
-  --deep: #070605;
-  --deep-foreground: #faf6ee;
-  --destructive: #f26a1b;
-  --destructive-foreground: #0b0b0c;
-  --border: #2c261c;
-  --input: #2c261c;
-  --ring: var(--primary-cta);
+  --accent-foreground: #070b10;
+  --deep: #05080c;
+  --deep-foreground: #eaf4fa;
+  --destructive: #f28472;
+  --destructive-foreground: #070b10;
+  --border: rgba(225, 240, 250, 0.16);
+  --input: rgba(225, 240, 250, 0.18);
+  --ring: #a9c7db;
 
   --font-heading: "Instrument Serif", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -116,22 +116,20 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: #3b6ea5;
+    color: #eaf4fa;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--deep);
+    background-color: #070b10;
   }
 
   body {
     margin: 0;
-    background-color: var(--background);
-    background-image:
-      radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, #2c261d 55%, transparent), transparent 68%),
-      linear-gradient(180deg, #1b1916 0%, #12100d 42%, #090807 100%);
-    background-attachment: scroll;
+    background-color: #070b10;
+    background-image: linear-gradient(180deg, #1b2a38 0%, #070b10 100%);
+    background-attachment: fixed;
     color: var(--foreground);
     font-family: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 400;
@@ -322,23 +320,23 @@
   .liquid-glass {
     position: relative;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.06);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
+    border: 1px solid rgba(225, 240, 250, 0.35);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.32),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-      0 14px 40px -10px rgba(0, 0, 0, 0.6);
+      inset 0 1px 0 rgba(234, 244, 250, 0.62),
+      inset 0 0 26px rgba(169, 199, 219, 0.09),
+      0 22px 52px -12px rgba(2, 6, 12, 0.72);
   }
 
   .liquid-glass-interactive {
     transition:
-      transform 0.35s var(--ease-out),
-      border-color 0.35s var(--ease-out),
-      color 0.3s var(--ease-out),
-      box-shadow 0.35s var(--ease-out),
-      background-color 0.35s var(--ease-out);
+      transform 0.45s var(--ease-out),
+      border-color 0.4s var(--ease-out),
+      color 0.35s var(--ease-out),
+      box-shadow 0.45s var(--ease-out),
+      background 0.4s var(--ease-out);
   }
 
   .liquid-glass-interactive::before {
@@ -348,13 +346,14 @@
     pointer-events: none;
     background: linear-gradient(
       115deg,
-      transparent 18%,
-      rgba(255, 255, 255, 0.24) 44%,
-      rgba(255, 243, 205, 0.16) 52%,
-      transparent 76%
+      transparent 38%,
+      rgba(234, 244, 250, 0.28) 48.5%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(234, 244, 250, 0.16) 51.5%,
+      transparent 62%
     );
-    transform: translateX(-130%);
-    transition: transform 0.75s var(--ease-out);
+    transform: translateX(-140%);
+    transition: transform 0.9s var(--ease-out);
     border-radius: inherit;
     z-index: 0;
   }
@@ -367,88 +366,98 @@
   .liquid-glass-interactive:hover,
   .liquid-glass-interactive:active,
   .liquid-glass-interactive:focus-visible {
-    transform: scale(1.02);
-    border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.09);
+    transform: scale(1.015);
+    border-color: rgba(234, 244, 250, 0.55);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.42),
-      0 16px 42px -10px rgba(0, 0, 0, 0.68),
-      0 0 24px -10px color-mix(in srgb, var(--accent) 42%, transparent);
+      inset 0 1px 0 rgba(255, 255, 255, 0.72),
+      inset 0 0 28px rgba(169, 199, 219, 0.16),
+      0 24px 56px -12px rgba(2, 6, 12, 0.8);
   }
 
   .liquid-glass-interactive:hover::before,
   .liquid-glass-interactive:active::before,
   .liquid-glass-interactive:focus-visible::before {
-    transform: translateX(130%);
+    transform: translateX(140%);
   }
 
   .liquid-glass-input {
-    background: rgba(6, 5, 4, 0.46);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(7, 13, 20, 0.5);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(225, 240, 250, 0.2);
     box-shadow:
-      inset 0 2px 6px rgba(0, 0, 0, 0.38),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      inset 0 2px 6px rgba(2, 6, 12, 0.42),
+      inset 0 1px 0 rgba(234, 244, 250, 0.08);
     transition:
-      border-color 0.25s var(--ease-out),
-      box-shadow 0.25s var(--ease-out),
-      background-color 0.25s var(--ease-out);
+      border-color 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out);
   }
 
   .liquid-glass-input:focus,
   .liquid-glass-input:focus-visible {
-    background: rgba(8, 7, 5, 0.62);
-    border-color: color-mix(in srgb, var(--accent) 85%, transparent);
+    background: rgba(9, 17, 26, 0.66);
+    border-color: rgba(234, 244, 250, 0.65);
     box-shadow:
-      0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent),
-      0 0 22px -4px color-mix(in srgb, var(--accent) 48%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      0 0 0 3px rgba(169, 199, 219, 0.18),
+      0 0 20px -4px rgba(169, 199, 219, 0.28),
+      inset 0 1px 0 rgba(234, 244, 250, 0.14);
   }
 
   .liquid-glass-menu-backdrop {
-    background: rgba(10, 9, 7, 0.62);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(7, 11, 16, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .liquid-glass {
-      background: rgba(20, 18, 15, 0.94);
+      background: rgba(16, 27, 38, 0.94);
     }
 
     .liquid-glass-interactive:hover,
     .liquid-glass-interactive:active,
     .liquid-glass-interactive:focus-visible {
-      background: rgba(28, 25, 20, 0.96);
+      background: rgba(22, 36, 50, 0.96);
     }
 
     .liquid-glass-input {
-      background: rgba(11, 10, 8, 0.96);
+      background: rgba(9, 16, 24, 0.96);
     }
 
     .liquid-glass-menu-backdrop {
-      background: rgba(10, 9, 7, 0.97);
+      background: rgba(7, 11, 16, 0.97);
     }
   }
 
   .ambient-glow-1 {
-    animation: ambient-drift-1 26s ease-in-out infinite alternate;
+    animation: ambient-drift-1 30s ease-in-out infinite alternate;
     will-change: transform;
   }
 
   .ambient-glow-2 {
-    animation: ambient-drift-2 32s ease-in-out infinite alternate;
+    animation: ambient-drift-2 34s ease-in-out infinite alternate;
     will-change: transform;
   }
 
   .ambient-glow-3 {
-    animation: ambient-drift-3 28s ease-in-out infinite alternate;
+    animation: ambient-drift-3 32s ease-in-out infinite alternate;
     will-change: transform;
   }
 
   .ambient-glow-4 {
-    animation: ambient-drift-4 35s ease-in-out infinite alternate;
+    animation: ambient-drift-4 38s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .hud-ring-outer {
+    animation: hud-ring-cw 90s linear infinite;
+    will-change: transform;
+  }
+
+  .hud-ring-inner {
+    animation: hud-ring-ccw 120s linear infinite;
     will-change: transform;
   }
 }
@@ -467,10 +476,10 @@
     transform: translate3d(-6%, -4%, 0) scale(1);
   }
   50% {
-    transform: translate3d(8%, 6%, 0) scale(1.08);
+    transform: translate3d(8%, 6%, 0) scale(1.06);
   }
   100% {
-    transform: translate3d(-2%, 10%, 0) scale(0.96);
+    transform: translate3d(-2%, 8%, 0) scale(0.96);
   }
 }
 
@@ -479,22 +488,22 @@
     transform: translate3d(6%, 4%, 0) scale(1);
   }
   50% {
-    transform: translate3d(-10%, -6%, 0) scale(1.1);
+    transform: translate3d(-8%, -6%, 0) scale(1.08);
   }
   100% {
-    transform: translate3d(4%, -8%, 0) scale(0.94);
+    transform: translate3d(4%, -6%, 0) scale(0.95);
   }
 }
 
 @keyframes ambient-drift-3 {
   0% {
-    transform: translate3d(0%, 6%, 0) scale(0.98);
+    transform: translate3d(0%, 5%, 0) scale(0.98);
   }
   50% {
-    transform: translate3d(10%, -8%, 0) scale(1.06);
+    transform: translate3d(8%, -6%, 0) scale(1.05);
   }
   100% {
-    transform: translate3d(-8%, 2%, 0) scale(1.02);
+    transform: translate3d(-6%, 2%, 0) scale(1.01);
   }
 }
 
@@ -507,6 +516,24 @@
   }
   100% {
     transform: translate3d(10%, 8%, 0) scale(1.08);
+  }
+}
+
+@keyframes hud-ring-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hud-ring-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
   }
 }
 
@@ -530,13 +557,15 @@
   .liquid-glass-interactive:hover::before,
   .liquid-glass-interactive:active::before,
   .liquid-glass-interactive:focus-visible::before {
-    transform: translateX(-130%);
+    transform: translateX(-140%);
   }
 
   .ambient-glow-1,
   .ambient-glow-2,
   .ambient-glow-3,
-  .ambient-glow-4 {
+  .ambient-glow-4,
+  .hud-ring-outer,
+  .hud-ring-inner {
     animation: none;
   }
 
