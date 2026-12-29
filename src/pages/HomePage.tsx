@@ -34,7 +34,7 @@ export default function HomePage() {
             text: "Message Me",
             href: "#contact-form-portrait"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-handsome-confident-businessman-black-wall_176420-3459.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/portrait-handsome-confident-businessman-black-wall_176420-3459.jpg?_wi=1"
           imageAlt="man in dark suit portrait"
           marquee={[
             "Smarter businesses with AI",
