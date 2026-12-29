@@ -69,11 +69,11 @@ export default function HomePage() {
             },
             {
               name: "YouTube",
-              href: "https://www.youtube.com/channel/UCptZn-9HQxqetVKP6eGUMvw",
+              href: "https://www.youtube.com/@CHUCKYTRADESS",
             },
             {
-              name: "Discord: cmills2025",
-              href: "https://discord.com/channels/930640692194209813/1573125256510570588",
+              name: "Discord",
+              href: "https://discord.gg/aPhVyEeRV5",
             },
             {
               name: "TikTok",

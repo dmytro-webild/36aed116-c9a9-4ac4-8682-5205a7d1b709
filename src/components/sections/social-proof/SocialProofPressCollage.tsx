@@ -6,7 +6,7 @@ import { SectionDivider } from "@/components/kit/HudAccents";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type SocialPlatform = {
+export type SocialPlatform = {
   name: "Instagram" | "YouTube" | "Discord" | "TikTok" | string;
   href?: string;
 };
@@ -23,11 +23,8 @@ type SocialProofPressCollageProps = {
 
 const defaultSocials: SocialPlatform[] = [
   { name: "Instagram", href: "https://www.instagram.com/chuckytradess/" },
-  { name: "YouTube", href: "https://www.youtube.com/channel/UCptZn-9HQxqetVKP6eGUMvw" },
-  {
-    name: "Discord: cmills2025",
-    href: "https://discord.com/channels/930640692194209813/1573125256510570588",
-  },
+  { name: "YouTube", href: "https://www.youtube.com/@CHUCKYTRADESS" },
+  { name: "Discord", href: "https://discord.gg/aPhVyEeRV5" },
   { name: "TikTok", href: "https://www.tiktok.com/@chuckytradess" },
 ];
 
@@ -36,7 +33,7 @@ const getValidHref = (href?: string) => {
   return trimmed && trimmed !== "#" ? trimmed : undefined;
 };
 
-const SocialIcon = ({ name }: { name: string }) => {
+export const SocialIcon = ({ name }: { name: string }) => {
   const key = name.trim().toLowerCase();
 
   if (key.startsWith("instagram")) {
