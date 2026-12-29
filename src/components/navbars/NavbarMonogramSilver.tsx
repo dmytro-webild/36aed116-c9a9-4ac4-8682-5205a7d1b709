@@ -54,7 +54,7 @@ const NavbarMonogramSilver = ({
         href="#hero"
         aria-label={brand}
         data-nav-chrome
-        className="fixed left-[var(--gutter)] top-4 z-[80] flex h-11 items-center rounded-full border border-accent/25 bg-deep/55 px-4 text-accent backdrop-blur-md transition-[border-color,background-color] duration-300 hover:border-accent/60 hover:bg-deep/75"
+        className="liquid-glass liquid-glass-interactive fixed left-[var(--gutter)] top-4 z-[80] flex h-11 items-center rounded-full px-4 text-accent hover:text-[#fff3cd] focus-visible:outline-none"
       >
         <span className="font-serif text-[1.2rem] italic leading-none tracking-[0.04em]">
           {monogramText}
@@ -66,11 +66,11 @@ const NavbarMonogramSilver = ({
           <a
             href={primaryButton.href}
             className={cn(
-              "btn-primary hidden min-h-11 px-5 text-[0.8125rem] font-semibold tracking-[0.06em] lg:inline-flex",
+              "liquid-glass liquid-glass-interactive hidden min-h-11 items-center justify-center rounded-full px-5 text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-foreground hover:text-accent focus-visible:outline-none lg:inline-flex",
               open && "pointer-events-none opacity-0",
             )}
           >
-            {primaryButton.text}
+            <span>{primaryButton.text}</span>
           </a>
         )}
         <button
@@ -79,23 +79,21 @@ const NavbarMonogramSilver = ({
           aria-label={open ? closeText : menuText}
           onClick={() => setOpen((value) => !value)}
           className={cn(
-            "relative flex size-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-300",
-            open
-              ? "border-accent/60 bg-transparent text-foreground hover:border-accent"
-              : "border-accent/25 bg-deep/55 text-foreground hover:border-accent/60",
+            "liquid-glass liquid-glass-interactive flex size-11 cursor-pointer items-center justify-center rounded-full text-foreground focus-visible:outline-none",
+            open && "border-accent/60 text-accent",
           )}
         >
-          <div
+          <span
             aria-hidden="true"
             className={cn(
-              "absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-current transition-[translate,rotate] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
+              "pointer-events-none absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-current transition-[translate,rotate] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
               open ? "-translate-y-1/2 rotate-45" : "-translate-y-[0.22rem] rotate-0",
             )}
           />
-          <div
+          <span
             aria-hidden="true"
             className={cn(
-              "absolute left-1/2 top-1/2 h-px -translate-x-1/2 bg-current transition-[translate,rotate,width] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
+              "pointer-events-none absolute left-1/2 top-1/2 h-px -translate-x-1/2 bg-current transition-[translate,rotate,width] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
               open ? "w-4 -translate-y-1/2 -rotate-45" : "w-3 translate-y-[0.22rem] rotate-0",
             )}
           />
@@ -114,18 +112,18 @@ const NavbarMonogramSilver = ({
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: reduce ? 0.2 : 0.48, ease: EXPO_IN_OUT }}
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-[linear-gradient(180deg,#1a1815_0%,#0c0b09_100%)] px-[var(--gutter)] pb-[var(--gutter)] pt-[6.5rem] text-foreground"
+            className="liquid-glass-menu-backdrop fixed inset-0 z-[70] flex flex-col overflow-y-auto px-[var(--gutter)] pb-[var(--gutter)] pt-[5.75rem] text-foreground"
           >
-            <div className="mx-auto flex w-full max-w-[44rem] flex-1 flex-col justify-between gap-10">
+            <div className="liquid-glass mx-auto flex w-full max-w-[44rem] flex-1 flex-col justify-between gap-10 rounded-[1.5rem] p-[clamp(1.5rem,4.5vw,2.75rem)]">
               <ul className="flex flex-col gap-3">
                 {navItems.map((item, i) => (
                   <li key={`${i}-${item.href}`}>
                     <a
                       href={item.href}
                       onClick={close}
-                      className="group flex items-baseline gap-4 border-b border-border/60 py-4 transition-colors duration-300 hover:border-accent/50"
+                      className="group flex items-baseline gap-4 border-b border-white/12 py-4 transition-colors duration-300 hover:border-accent/55"
                     >
-                      <span aria-hidden="true" className="font-serif text-[1rem] italic text-accent/70">
+                      <span aria-hidden="true" className="font-serif text-[1rem] italic text-accent/85">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="font-sans text-[clamp(2rem,8vw,3.5rem)] font-medium leading-none tracking-[-0.02em] text-foreground transition-colors duration-300 group-hover:text-accent">
@@ -140,11 +138,11 @@ const NavbarMonogramSilver = ({
                 initial={reduce ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: EXPO_OUT, delay: 0.18 }}
-                className="flex flex-col items-start gap-5 pb-4"
+                className="flex flex-col items-start gap-5 pb-2"
               >
                 {contact.length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.16em] text-muted-foreground">
+                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.16em] text-foreground/65">
                       {contactTitle}
                     </p>
                     {contact.map((item) => (
@@ -152,7 +150,7 @@ const NavbarMonogramSilver = ({
                         key={item.href}
                         href={item.href}
                         onClick={close}
-                        className="break-all text-[length:var(--text-body)] text-foreground/90 transition-colors duration-300 hover:text-accent"
+                        className="break-all text-[length:var(--text-body)] text-foreground/95 transition-colors duration-300 hover:text-accent"
                       >
                         {item.label}
                       </a>
@@ -163,9 +161,9 @@ const NavbarMonogramSilver = ({
                   <a
                     href={primaryButton.href}
                     onClick={close}
-                    className="btn-primary min-h-[3.25rem] w-full sm:w-auto sm:px-8"
+                    className="liquid-glass liquid-glass-interactive inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full px-8 text-[0.9375rem] font-semibold uppercase tracking-[0.06em] text-foreground hover:text-accent focus-visible:outline-none sm:w-auto"
                   >
-                    {primaryButton.text}
+                    <span>{primaryButton.text}</span>
                   </a>
                 )}
               </motion.div>

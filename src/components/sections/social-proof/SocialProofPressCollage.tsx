@@ -21,10 +21,13 @@ type SocialProofPressCollageProps = {
 };
 
 const defaultSocials: SocialPlatform[] = [
-  { name: "Instagram" },
-  { name: "YouTube" },
-  { name: "Discord" },
-  { name: "TikTok" },
+  { name: "Instagram", href: "https://www.instagram.com/chuckytradess/" },
+  { name: "YouTube", href: "https://www.youtube.com/channel/UCptZn-9HQxqetVKP6eGUMvw" },
+  {
+    name: "Discord: cmills2025",
+    href: "https://discord.com/channels/930640692194209813/1573125256510570588",
+  },
+  { name: "TikTok", href: "https://www.tiktok.com/@chuckytradess" },
 ];
 
 const getValidHref = (href?: string) => {
@@ -35,7 +38,7 @@ const getValidHref = (href?: string) => {
 const SocialIcon = ({ name }: { name: string }) => {
   const key = name.trim().toLowerCase();
 
-  if (key === "instagram") {
+  if (key.startsWith("instagram")) {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" />
@@ -45,7 +48,7 @@ const SocialIcon = ({ name }: { name: string }) => {
     );
   }
 
-  if (key === "youtube") {
+  if (key.startsWith("youtube")) {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2.25" y="5" width="19.5" height="14" rx="4" />
@@ -54,7 +57,7 @@ const SocialIcon = ({ name }: { name: string }) => {
     );
   }
 
-  if (key === "discord") {
+  if (key.startsWith("discord")) {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor">
         <path d="M19.54 5.34A16.5 16.5 0 0 0 15.42 4a11.3 11.3 0 0 0-.52 1.07 15.2 15.2 0 0 0-5.8 0A11.3 11.3 0 0 0 8.58 4a16.5 16.5 0 0 0-4.12 1.34C1.85 9.26 1.14 13.08 1.5 16.84a16.7 16.7 0 0 0 5.06 2.57 12.2 12.2 0 0 0 1.08-1.76 10.9 10.9 0 0 1-1.7-.82c.14-.1.28-.21.41-.32a11.9 11.9 0 0 0 11.3 0c.13.11.27.22.41.32-.54.32-1.11.6-1.7.82.31.62.67 1.21 1.08 1.76a16.7 16.7 0 0 0 5.06-2.57c.42-4.36-.72-8.15-2.96-11.5ZM8.5 14.54c-.98 0-1.79-.91-1.79-2.02s.79-2.02 1.79-2.02c1 0 1.8.91 1.79 2.02 0 1.11-.79 2.02-1.79 2.02Zm7 0c-.98 0-1.79-.91-1.79-2.02s.79-2.02 1.79-2.02c1 0 1.8.91 1.79 2.02 0 1.11-.79 2.02-1.79 2.02Z" />
@@ -70,13 +73,13 @@ const SocialIcon = ({ name }: { name: string }) => {
 };
 
 const socialButtonClassName =
-  "group flex min-h-[3.75rem] min-w-[11.75rem] items-center justify-center gap-3 rounded-full border border-accent/30 bg-[linear-gradient(145deg,color-mix(in_srgb,var(--card)_88%,var(--accent)_6%),color-mix(in_srgb,var(--deep)_82%,transparent))] px-7 py-3.5 text-[0.95rem] font-medium tracking-[0.04em] text-foreground shadow-[0_1rem_2.25rem_-1.25rem_rgba(0,0,0,0.85),inset_0_1px_0_color-mix(in_srgb,#fff4d2_10%,transparent)] backdrop-blur-md transition-[transform,border-color,color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:shadow-[0_1rem_2.5rem_-1rem_color-mix(in_srgb,var(--accent)_35%,transparent)] focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none";
+  "liquid-glass liquid-glass-interactive group flex min-h-[3.75rem] min-w-[11.75rem] items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[0.95rem] font-medium tracking-[0.04em] text-foreground hover:text-accent focus-visible:text-accent focus-visible:outline-none";
 
 const SocialButton = ({ item, ariaHidden }: { item: SocialPlatform; ariaHidden?: boolean }) => {
   const validHref = getValidHref(item.href);
   const content = (
     <>
-      <span className="text-accent transition-transform duration-300 group-hover:scale-110">
+      <span className="text-accent transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
         <SocialIcon name={item.name} />
       </span>
       <span className="whitespace-nowrap">{item.name}</span>
@@ -169,7 +172,7 @@ const SocialProofPressCollage = ({
           ))}
         </ul>
       ) : (
-        <div className="group/marquee relative overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div className="group/marquee relative overflow-hidden py-5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
           <div className="flex w-max animate-[marquee-horizontal_28s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]">
             {[0, 1].map((copy) => (
               <ul

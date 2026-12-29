@@ -30,7 +30,7 @@ export default function HomePage() {
             firstName: "Charles",
             lastName: "Ewing",
             title: "Entrepreneur | AI & Automation",
-            email: "kairossystems.inquiries@gmail.com",
+            email: "chuckytradess@gmail.com",
           }}
           imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798512720548-blt99q7f.png"
           imageAlt="Portrait of Charles Ewing in a black suit"
@@ -65,15 +65,19 @@ export default function HomePage() {
           logos={[
             {
               name: "Instagram",
+              href: "https://www.instagram.com/chuckytradess/",
             },
             {
               name: "YouTube",
+              href: "https://www.youtube.com/channel/UCptZn-9HQxqetVKP6eGUMvw",
             },
             {
-              name: "Discord",
+              name: "Discord: cmills2025",
+              href: "https://discord.com/channels/930640692194209813/1573125256510570588",
             },
             {
               name: "TikTok",
+              href: "https://www.tiktok.com/@chuckytradess",
             },
           ]}
         />
@@ -89,6 +93,7 @@ export default function HomePage() {
           label="Direct Message"
           heavyTitle="Message"
           serifTitle="Me"
+          email="chuckytradess@gmail.com"
           fields={[
             {
               name: "name",
@@ -101,7 +106,7 @@ export default function HomePage() {
               name: "email",
               label: "Email",
               type: "email",
-              placeholder: "",
+              placeholder: "you@example.com",
               required: true,
             },
             {

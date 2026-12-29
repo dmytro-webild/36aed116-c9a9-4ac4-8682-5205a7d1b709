@@ -148,11 +148,11 @@ const HeroShrinkSignedCard = ({
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: EXPO_OUT, delay: introDelay + 0.12 }}
-          className="flex flex-col items-center gap-[0.625rem]"
+          className="flex flex-col items-center gap-[0.375rem]"
         >
           {title && (
             <h1
-              className="bg-[linear-gradient(135deg,#fff3cd_0%,var(--accent)_45%,#b58d26_100%)] bg-clip-text font-sans text-[clamp(2.25rem,8vw,3.75rem)] font-semibold normal-case leading-[1.04] tracking-[-0.025em] text-transparent"
+              className="bg-[linear-gradient(135deg,#fff3cd_0%,var(--accent)_45%,#b58d26_100%)] bg-clip-text px-1 pb-[0.22em] font-sans text-[clamp(2.25rem,8vw,3.75rem)] font-semibold normal-case leading-[1.24] tracking-[-0.025em] text-transparent"
               style={{ fontFamily: "var(--font-body)" }}
             >
               {title}
@@ -197,7 +197,7 @@ const HeroShrinkSignedCard = ({
                     handleMessageClick(secondaryButton.href);
                   }
                 }}
-                className="btn-secondary min-h-[3.5rem] w-full px-7 text-[0.9375rem] font-semibold tracking-[0.05em] sm:w-auto sm:min-w-[13.5rem]"
+                className="liquid-glass liquid-glass-interactive inline-flex min-h-[3.5rem] w-full items-center justify-center gap-2.5 rounded-full px-7 text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.05em] text-foreground hover:text-accent focus-visible:text-accent focus-visible:outline-none sm:w-auto sm:min-w-[13.5rem]"
               >
                 <span>{secondaryButton.text}</span>
                 <ArrowDown className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
