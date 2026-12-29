@@ -1,5 +1,6 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
+import BusinessesCards from "@/components/sections/businesses/BusinessesCards";
 import SocialProofPressCollage from "@/components/sections/social-proof/SocialProofPressCollage";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 
@@ -49,6 +50,30 @@ export default function HomePage() {
           label="About"
           text="I'm Charles Ewing, an entrepreneur building smarter businesses with AI and automation. I'm always open to meeting driven people, so let's connect."
           serifWords={["smarter", "automation"]}
+        />
+      </div>
+
+      <div
+        id="businesses"
+        data-webild-section="BusinessesCards"
+        data-webild-section-id="BusinessesCards-1"
+        data-section="businesses"
+      >
+        <BusinessesCards
+          heavyTitle="My"
+          serifTitle="Businesses"
+          items={[
+            {
+              title: "Kairos Trading Academy",
+              description: "Professional trading education.",
+              href: "https://kairostradingacademy.com",
+            },
+            {
+              title: "Vanta Automation",
+              description: "AI receptionists for moving companies.",
+              href: "https://vantaautomation.io",
+            },
+          ]}
         />
       </div>
 
