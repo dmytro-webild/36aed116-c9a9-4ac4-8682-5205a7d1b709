@@ -49,7 +49,7 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="Charles"
           titleSerif="Ewing"
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-handsome-confident-businessman-black-wall_176420-3459.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/portrait-handsome-confident-businessman-black-wall_176420-3459.jpg?_wi=2"
           imageAlt="Portrait of Charles Ewing"
           pagesTitle="Navigation"
           pages={[
